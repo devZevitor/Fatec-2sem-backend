@@ -46,7 +46,8 @@ server.register(fastifyCors, {
     origin: (origin, cb) => {
         const allowedOrigins = [
             "http://localhost:5173",
-            "https://eletroconsertos.vercel.app"
+            "https://eletroconsertos.vercel.app",
+            "https://dashboardfatec.vercel.app"
         ]
 
         if(!origin) return cb(null, true)

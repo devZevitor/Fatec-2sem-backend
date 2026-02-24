@@ -4,12 +4,12 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install --omit=dev
+RUN npm install
 
 COPY . .
 
 EXPOSE 8000
 
-RUN npm test
+RUN npm run test
 
 CMD ["sh", "-c", "npm run migrate && npm run createAdmin && npm run start"]

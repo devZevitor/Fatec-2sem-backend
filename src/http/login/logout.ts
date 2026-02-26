@@ -19,7 +19,7 @@ export const LogoutAdmin: FastifyPluginAsyncZod = async (server) => {
         reply.setCookie("refreshToken", "", {
             httpOnly: true,
             secure: true,
-            sameSite: "none",
+            sameSite: "lax",
             path: "/",
             maxAge: 0,
         })

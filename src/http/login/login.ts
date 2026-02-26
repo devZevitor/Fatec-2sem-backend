@@ -36,7 +36,7 @@ export const LoginAdmin: FastifyPluginAsyncZod = async (server) => {
                 secure: true,
                 sameSite: "lax",
                 path: "/",
-                maxAge: 60 * 60 * 24 * 7,
+                maxAge: 60 * 15,
             })
 
             return reply.status(200).send({

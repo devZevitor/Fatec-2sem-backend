@@ -35,6 +35,7 @@ import cookie from "@fastify/cookie";
 import { getUserByCPF } from "./http/get/get-userByCPF.ts"
 import { getUserByName } from "./http/get/get-userByName.ts"
 import { getUserByEmail } from "./http/get/get-userByEmail.ts"
+import { health } from "./http/health.ts"
 
 const server = Fastify().withTypeProvider<ZodTypeProvider>()
 
@@ -80,6 +81,7 @@ server.register(fastifySwaggerUi, {
     routePrefix: "/docs",
 })
 
+server.register(health)
 server.register(getUsers)
 server.register(getUserById)
 server.register(getOrder)
@@ -104,15 +106,10 @@ server.register(getUserByCPF)
 server.register(getUserByName)
 server.register(getUserByEmail)
 
-
 server.setErrorHandler(ErrorHandler)
 
-server.get("/helth", () => {
-    return 'OK';
-})
-
-console.log("NODE_ENV:", process.env.NODE_ENV);
-console.log("DB_URL:", env.DATABASE_URL);
+// console.log("NODE_ENV:", process.env.NODE_ENV);
+// console.log("DB_URL:", env.DATABASE_URL);
 
 server.listen({ port: Number(env.PORT) || 8000, host: '0.0.0.0' }).then(() => {
     console.log(`HTTP Server is running! port:${env.PORT}`)

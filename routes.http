@@ -2,7 +2,7 @@
 
 
 // ------------- Admin Routes  ----------------- //
-GET {{baseURL}}/helth
+GET {{baseURL}}/health
 
 ###
 GET {{baseURL}}/admin/users
@@ -30,7 +30,7 @@ GET {{baseURL}}/admin/products/desactivated
 Cookie: refreshToken={{token}}
 
 ###
-GET {{baseURL}}/admin/items/b610636d-a7ab-4a0c-88ff-fff06309d327
+GET {{baseURL}}/admin/items/0b7a1e43-68f6-49e2-936c-f0889e10b4cc
 # Authorization: Bearer {{token}}
 Cookie: refreshToken={{token}}
 
@@ -51,18 +51,14 @@ Cookie: refreshToken={{token}}
   "descricao": "O produto não liga mais",
   "items": [
     {
-      "id_produto": "c208be64-1109-48c9-b5bc-10b28434c020",
-      "quantidade": 1
-    },
-    {
-      "id_produto": "42a95150-0280-4771-9250-3c43ddaba323",
+      "id_produto": "5394927c-bb0d-470f-a91b-ff952e32708a",
       "quantidade": 1
     }
   ]
 }
 
 ###
-PATCH {{baseURL}}/admin/order/b610636d-a7ab-4a0c-88ff-fff06309d327/Pronto
+PATCH {{baseURL}}/admin/order/0b7a1e43-68f6-49e2-936c-f0889e10b4cc/Pendente
 # Authorization: Bearer {{token}}
 Cookie: refreshToken={{token}}
 

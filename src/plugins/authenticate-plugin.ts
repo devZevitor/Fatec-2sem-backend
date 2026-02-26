@@ -11,7 +11,7 @@ export default fp(async (server: FastifyInstance) => {
     server.decorate('authenticate', async (request: FastifyRequest, reply: FastifyReply) => {
         try {
 
-            const tokenCookie = request.cookies.refreshToken;
+            const tokenCookie = request.cookies.acessToken;
             const token = request.headers.authorization?.replace(/\s*bearer\s+/i, '');
 
             if (tokenCookie) {

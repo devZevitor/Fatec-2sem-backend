@@ -31,17 +31,25 @@ export const LoginAdmin: FastifyPluginAsyncZod = async (server) => {
             const auth = new AuthService(server.jwt)
             const { acesstoken, refreshtoken } = await auth.login(CPF, Senha)
 
+            reply.setCookie("acessToken", acesstoken, {
+                httpOnly: true,
+                secure: true,
+                sameSite: "lax",
+                path: "/",
+                maxAge: 60 * 25,
+            })
+
             reply.setCookie("refreshToken", refreshtoken, {
                 httpOnly: true,
                 secure: true,
                 sameSite: "lax",
                 path: "/",
-                maxAge: 60 * 15,
+                maxAge: 60 * 60 * 24,
             })
 
             return reply.status(200).send({
                 message: 'Login feito com sucesso',
-                "token": refreshtoken
+                "token": acesstoken
             })
 
         } catch (error) {

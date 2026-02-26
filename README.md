@@ -1,4 +1,4 @@
-# ⚙️ EletroConsertos - Backend API
+# ⚙️ Interdiciplinar 2 semestre Fatec - Backend API
 
 Este projeto é o backend da aplicação **EletroConsertos**, desenvolvido em **Node.js** com **Fastify**, **TypeScript** e **Drizzle ORM**, usando **PostgreSQL** como banco de dados. A API gerencia **usuários, clientes, pedidos e produtos**, incluindo autenticação via JWT e documentação via Swagger.
 
@@ -236,6 +236,16 @@ Retorno:
   ]
 }
 ```
+## ⚠️ Limitações Conhecidas
+
+### Invalidação de tokens JWT
+
+O logout atual remove o cookie do cliente, mas o token JWT emitido permanece válido até sua expiração natural. Isso significa que, em teoria, um token capturado antes do logout poderia ser reutilizado até expirar.
+
+**Causa:** ausência de blacklist/denylist de tokens no backend.  
+**Impacto real:** baixo — o token expira naturalmente e o fluxo de login/logout funciona corretamente para o usuário final.  
+**Solução planejada:** implementar uma blacklist no backend (Redis ou tabela no banco) para invalidar tokens revogados imediatamente.
+
 
 ---
 

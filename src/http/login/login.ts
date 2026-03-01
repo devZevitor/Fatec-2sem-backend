@@ -28,7 +28,7 @@ export const LoginAdmin: FastifyPluginAsyncZod = async (server) => {
     }, async (request, reply) => {
         const {CPF, Senha} = request.body
         try {
-            request.log.info({ CPF }, 'Tentativa de login')
+            request.log.info({}, 'Tentativa de login')
 
             const auth = new AuthService(server.jwt)
             const { acesstoken, refreshtoken } = await auth.login(CPF, Senha)
@@ -49,7 +49,7 @@ export const LoginAdmin: FastifyPluginAsyncZod = async (server) => {
                 maxAge: 60 * 60 * 24,
             })
 
-            request.log.info({ CPF }, 'Login realizado com sucesso')
+            request.log.info({}, 'Login realizado com sucesso')
             return reply.status(200).send({
                 message: 'Login feito com sucesso',
                 "token": acesstoken
@@ -57,12 +57,11 @@ export const LoginAdmin: FastifyPluginAsyncZod = async (server) => {
 
         } catch (error) {
             if(error instanceof Error && error.message.includes("incorreta")){
-                request.log.warn({ CPF }, 'Falha de autenticação: credenciais inválidas')
+                request.log.warn({}, 'Falha de autenticação: credenciais inválidas')
                 return reply.status(401).send({ message: "Credenciais inválidas." })
             }
 
             request.log.error({ 
-                CPF,
                 error: error instanceof Error ? error.message : 'Unknown error'
             }, 'Erro ao realizar login')
             return reply.status(500).send({ message: "Erro interno do servidor." })

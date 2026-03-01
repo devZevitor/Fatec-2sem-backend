@@ -3,8 +3,8 @@ import { schema } from "../db/schemas/index.ts";
 import { eq } from "drizzle-orm";
 import { type userType } from "../types/userType.ts";
 
-export const selectUserByCPF = async (CPF: string): Promise<userType[]> => {
-    return await db.select({
+export const selectUserByCPF = async (CPF: string, database: any = db): Promise<userType[]> => {
+    return await database.select({
         id: schema.users.id,
         name: schema.users.name,
         CPF: schema.users.CPF,

@@ -58,10 +58,10 @@ export const postOrder: FastifyPluginAsyncZod = async (server) => {
 
         const result = await db.transaction(async (tx) => {
             if(CPF === env.CPF_ADMIN) return reply.status(401).send({message:"CPF já utilizado!"})
-            const user = await selectUserByCPF(CPF)
+            const user = await selectUserByCPF(CPF, tx)
 
             if (user.length > 0) {
-                const newOrder = await insertOrder(user[0], valor_total, descricao)
+                const newOrder = await insertOrder(user[0], valor_total, descricao, tx)
                 if (newOrder.length <= 0) return reply.status(400).send({ message: "Erro ao criar pedido" })
 
                 await tx.insert(schema.item_pedido)
@@ -85,9 +85,9 @@ export const postOrder: FastifyPluginAsyncZod = async (server) => {
                 email: email,
                 name: name,
                 telefone: telefone
-            })
+            }, tx)
 
-            const newOrder = await insertOrder(newUser[0], valor_total, descricao)
+            const newOrder = await insertOrder(newUser[0], valor_total, descricao, tx)
             if (newOrder.length <= 0) return reply.status(400).send({ message: "Erro ao criar pedido" })
 
             await tx.insert(schema.item_pedido)

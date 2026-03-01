@@ -6,39 +6,39 @@ GET {{baseURL}}/health
 
 ###
 GET {{baseURL}}/admin/users
-# Authorization: Bearer {{token}}
-Cookie: refreshToken={{token}}
+Authorization: Bearer {{token}}
+# Cookie: refreshToken={{token}}
 
 ###
 GET {{baseURL}}/admin/user/f4da2f9c-a66c-4c44-ba19-b00bc058ddda
-# Authorization: Bearer {{token}}
-Cookie: refreshToken={{token}}
+Authorization: Bearer {{token}}
+# Cookie: refreshToken={{token}}
 
 ### melhorar esta rota
 GET {{baseURL}}/admin/orders 
-# Authorization: Bearer {{token}}
-Cookie: refreshToken={{token}}
+Authorization: Bearer {{token}}
+# Cookie: refreshToken={{token}}
 
 ###
 GET {{baseURL}}/admin/products
-# Authorization: Bearer {{token}}
-Cookie: refreshToken={{token}}
+Authorization: Bearer {{token}}
+# Cookie: refreshToken={{token}}
 
 ###
 GET {{baseURL}}/admin/products/desactivated
-# Authorization: Bearer {{token}}
-Cookie: refreshToken={{token}}
+Authorization: Bearer {{token}}
+# Cookie: refreshToken={{token}}
 
 ###
 GET {{baseURL}}/admin/items/0b7a1e43-68f6-49e2-936c-f0889e10b4cc
-# Authorization: Bearer {{token}}
-Cookie: refreshToken={{token}}
+Authorization: Bearer {{token}}
+# Cookie: refreshToken={{token}}
 
 ###
 POST {{baseURL}}/admin/order
 Content-Type: application/json
-Cookie: refreshToken={{token}}
-# Authorization: Bearer {{token}}
+Authorization: Bearer {{token}}
+# Cookie: refreshToken={{token}}
 
 {
   "CPF": "12345678949",
@@ -59,14 +59,14 @@ Cookie: refreshToken={{token}}
 
 ###
 PATCH {{baseURL}}/admin/order/0b7a1e43-68f6-49e2-936c-f0889e10b4cc/Pendente
-# Authorization: Bearer {{token}}
-Cookie: refreshToken={{token}}
+Authorization: Bearer {{token}}
+# Cookie: refreshToken={{token}}
 
 ###
 POST {{baseURL}}/admin/product
 Content-Type: application/json
-# Authorization: Bearer {{token}}
-Cookie: refreshToken={{token}}
+Authorization: Bearer {{token}}
+# Cookie: refreshToken={{token}}
 
 {
   "nome": "Tablet",
@@ -77,8 +77,8 @@ Cookie: refreshToken={{token}}
 
 ###
 GET {{baseURL}}/admin/product/Tablet
-# Authorization: Bearer {{token}}
-Cookie: refreshToken={{token}}
+Authorization: Bearer {{token}}
+# Cookie: refreshToken={{token}}
 
 
 ###
@@ -86,7 +86,7 @@ Cookie: refreshToken={{token}}
 POST {{baseURL}}/login
 Content-Type: application/json
 # Authorization: Bearer {{token}}
-Cookie: refreshToken={{token}}
+# Cookie: refreshToken={{token}}
 
 {
   "CPF": "00000000001",
@@ -98,15 +98,18 @@ Cookie: refreshToken={{token}}
 
 ###
 POST {{baseURL}}/admin/logout
-Cookie: refreshToken={{token}}
+Authorization: Bearer {{token}}
+# Cookie: refreshToken={{token}}
 
 ###
 PATCH {{baseURL}}/admin/product/desactivate/b2872925-efb5-453a-8217-99b9868250fb
-Cookie: refreshToken={{token}}
+Authorization: Bearer {{token}}
+# Cookie: refreshToken={{token}}
 
 ###
 PATCH {{baseURL}}/admin/product/reactivate/b2872925-efb5-453a-8217-99b9868250fb
-Cookie: refreshToken={{token}}
+Authorization: Bearer {{token}}
+# Cookie: refreshToken={{token}}
 
 // ------------- Public Routes  ----------------- //
 ###

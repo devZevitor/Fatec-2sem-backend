@@ -3,7 +3,7 @@ import { ZodError } from "zod";
 
 
 export function ErrorHandler(error: FastifyError, request: FastifyRequest, reply: FastifyReply){
-    console.log("Erro: ", error)
+    request.log.error(error.message)
 
     if(error instanceof ZodError){
         const issues = error.issues.map(iss => ({

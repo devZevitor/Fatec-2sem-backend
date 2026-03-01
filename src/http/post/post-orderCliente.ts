@@ -56,7 +56,7 @@ export const postOrder: FastifyPluginAsyncZod = async (server) => {
             items: orderItems
         } = request.body
 
-        request.log.info({ CPF, itemsCount: orderItems.length }, 'Tentativa de criar pedido')
+        request.log.info({ itemsCount: orderItems.length }, 'Tentativa de criar pedido')
 
         const result = await db.transaction(async (tx) => {
             if(CPF === env.CPF_ADMIN) return reply.status(401).send({message:"CPF já utilizado!"})
@@ -107,7 +107,7 @@ export const postOrder: FastifyPluginAsyncZod = async (server) => {
             }
         })
 
-        request.log.info({ orderId: result.id_pedido, CPF }, 'Pedido criado com sucesso')
+        request.log.info({ orderId: result.id_pedido }, 'Pedido criado com sucesso')
         return reply.status(201).send(result)
     })
 }

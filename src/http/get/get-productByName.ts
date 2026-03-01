@@ -29,6 +29,10 @@ export const getProdcutByName:FastifyPluginAsyncZod = async (server) => {
 
         const nome_normalizado = nome.toLowerCase().trim()
         const prodct =  await selectProductName(nome_normalizado)
+        request.log.info({
+            nome: nome_normalizado,
+            productsCount: prodct.length
+        }, "Busca de produtos realizada com sucesso!")
         return reply.status(200).send(prodct)
     })
 }

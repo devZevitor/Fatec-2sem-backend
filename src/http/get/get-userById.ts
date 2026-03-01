@@ -24,12 +24,22 @@ export const getUserById: FastifyPluginAsyncZod = async (server) => {
                         email: z.string(),
                         created_at: z.date()
                     })
-                )
+                ),
+                404: z.object({
+                    message: z.string()
+                }),
             }
         }
     }, async (request, reply) => {
         const { id } = request.params;
         const user = await selectOneUserId(id)
+        
+        if (user.length <= 0) {
+            request.log.warn({ userId: id }, 'Usuário não encontrado')
+            return reply.status(404).send({ message: "Usuario não encontrado" })
+        }
+
+        request.log.info({ userId: id }, 'Usuário encontrado')
         return reply.status(200).send(user)
     })
 }

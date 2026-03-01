@@ -28,13 +28,17 @@ export const getUserId: FastifyPluginAsyncZod = async (server) => {
         const { CPF } = request.params;
 
         if (CPF === env.CPF_ADMIN) {
+            request.log.info({ CPF }, 'Tentativa de acesso com CPF admin')
             return reply.status(200).send({
                 adminCPF: true
             })
         }
 
         const user = await selectUserByCPF(CPF)
-        if (user.length <= 0) return reply.status(404).send({ message: "Usuario não encontrado" })
+        if (user.length <= 0) {
+            request.log.warn({ CPF }, 'Usuário não encontrado')
+            return reply.status(404).send({ message: "Usuario não encontrado" })
+        }
 
         reply.setCookie("userId", user[0].id, {
             httpOnly: true,
@@ -44,6 +48,7 @@ export const getUserId: FastifyPluginAsyncZod = async (server) => {
             maxAge: 60 * 60 * 3
         })
 
+        request.log.info({ CPF, userId: user[0].id }, 'Usuário encontrado e cookie definido')
         return reply.status(201).send({ userId: user[0].id })
     })
 }

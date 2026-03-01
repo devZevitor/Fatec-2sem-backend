@@ -33,7 +33,12 @@ export const getUserByEmail: FastifyPluginAsyncZod = async (server) => {
         const { email } = request.params;
 
         const user = await selectuserByEmail(email)
-        if (user.length <= 0) return reply.status(404).send({ message: "Usuario não encontrado" })
+        if (user.length <= 0) {
+            request.log.warn({ email }, 'Usuário não encontrado')
+            return reply.status(404).send({ message: "Usuario não encontrado" })
+        }
+
+        request.log.info({ email, userId: user[0].id }, 'Usuário encontrado pelo email')
         return reply.status(200).send(user)
     })
 }

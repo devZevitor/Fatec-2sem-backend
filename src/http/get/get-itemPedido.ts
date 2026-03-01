@@ -26,6 +26,11 @@ export const getItems:FastifyPluginAsyncZod = async (server) => {
     },async (request, reply) => {
         const {id_pedido} = request.params
         const items = await selectItemsOrder(id_pedido)
+
+        request.log.info({
+            id_pedido,
+            itemsCount: items.length
+        },`Items do pedido listados com sucesso!`);
         return reply.status(200).send(items)
     })
 }

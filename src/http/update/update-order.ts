@@ -33,10 +33,16 @@ export const updateOrder:FastifyPluginAsyncZod = async (server) => {
     }, async (request, reply)=> {
         const { id, status } = request.params
 
+        request.log.info({ orderId: id, newStatus: status }, 'Tentativa de atualizar status do pedido')
+
         await updateOrderStatus(status, id)
         const order = await selectOrderById(id)
-        if (order.length <= 0) return reply.status(500).send({ message: "Erro ao atualizar pedido" })
+        if (order.length <= 0) {
+            request.log.error({ orderId: id }, 'Erro: pedido não encontrado após atualização')
+            return reply.status(500).send({ message: "Erro ao atualizar pedido" })
+        }
 
+        request.log.info({ orderId: id, newStatus: status }, 'Status do pedido atualizado com sucesso')
         return reply.status(200).send({
             message: "Status atualizado com sucesso",
             order: order[0]

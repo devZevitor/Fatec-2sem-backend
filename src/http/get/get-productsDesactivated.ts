@@ -23,6 +23,9 @@ export const getOrderDesactivated:FastifyPluginAsyncZod = async (server) => {
         }
     },async (request, reply) => {
         const products = await selectProductsDesactivated()
+        request.log.info({
+            productsCount: products.length
+        }, 'Produtos desativados listados com sucesso')
         return reply.status(200).send(products)
     })
 }

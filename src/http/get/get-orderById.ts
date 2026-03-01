@@ -62,8 +62,14 @@ export const getOrderId: FastifyPluginAsyncZod = async (server) => {
             }
 
             const orders: OrdersClient = await selectOrderId(user[0].id)
+            request.log.info({
+                ordersCount: orders.pedidos.length,
+            }, "Pedidos do cliente listados com sucesso!");
             return reply.status(200).send(orders)
         } catch (error) {
+            request.log.error({
+                error: error instanceof Error ? error.message : 'Unknown error',
+            }, 'Erro ao buscar pedidos do usuário')
             return reply.status(500).send({ message: "Erro interno do servidor" });
         }
     })

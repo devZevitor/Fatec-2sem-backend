@@ -33,8 +33,12 @@ export const getUserByName: FastifyPluginAsyncZod = async (server) => {
         const { name } = request.params;
 
         const user = await selectUserByName(name)
-        if (user.length <= 0) return reply.status(404).send({ message: "Usuario não encontrado" })
+        if (user.length <= 0) {
+            request.log.warn({ name }, 'Usuário não encontrado')
+            return reply.status(404).send({ message: "Usuario não encontrado" })
+        }
 
+        request.log.info({ name, usersCount: user.length }, 'Usuários encontrados pelo nome')
         return reply.status(200).send(user)
     })
 }

@@ -13,11 +13,11 @@ export const getAuth:FastifyPluginAsyncZod = async (server) => {
                     authenticate: z.boolean()
                 })
             }
-            
         }
     },async (request, reply) => {
         const {user} = request;
-        
+
+        request.log.info("Authenticação verificada com sucesso!");
         return reply.status(200).send({
             authenticate: true
         })

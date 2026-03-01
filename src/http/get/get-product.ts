@@ -23,6 +23,9 @@ export const getProduct:FastifyPluginAsyncZod = async (server) => {
         }
     },async (request, reply) => {
         const products = await selectProducts()
+        request.log.info({
+            productsCount: products.length
+        }, "Produtos listados com sucesso!")
         return reply.status(200).send(products)
     })
 }

@@ -21,7 +21,10 @@ export const reactivateProduct: FastifyPluginAsyncZod = async (server) => {
     }, async (request, reply) => {
         const { id } = request.params
 
+        request.log.info({ produtoId: id }, 'Tentativa de reativar produto')
+
         await reactiveProduct(id)
+        request.log.info({ produtoId: id }, 'Produto reativado com sucesso')
         return reply.status(200).send({ message: "Producto reativado" })
     })
 }

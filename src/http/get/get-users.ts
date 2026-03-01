@@ -22,6 +22,9 @@ export const getUsers:FastifyPluginAsyncZod = async (server) => {
         }
     },async (request, reply) => {
         const users = await selectUsers()
+        request.log.info({
+            usersCount: users.length
+        }, 'Usuários listados com sucesso')
         return reply.status(200).send(users)
     })
 }

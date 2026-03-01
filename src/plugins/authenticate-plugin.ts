@@ -17,12 +17,14 @@ export default fp(async (server: FastifyInstance) => {
             if (tokenCookie) {
                 const decoded = server.jwt.verify(tokenCookie) as { sub: string };
                 request.user = { sub: decoded.sub };
+                request.log = request.log.child({ userId: decoded.sub })
                 return
             }
 
             if (token) {
                 const decoded = server.jwt.verify(token) as { sub: string };
                 request.user = { sub: decoded.sub };
+                request.log = request.log.child({ userId: decoded.sub })
                 return
             }
 

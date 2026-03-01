@@ -40,10 +40,13 @@ export const postProduct:FastifyPluginAsyncZod = async (server) => {
             marca
         } = request.body
 
+        request.log.info({ nome, marca }, 'Tentativa de criar produto')
+
         const nome_normalizado = nome.toLowerCase().trim()
 
         const p = await selectProductName(nome_normalizado)
         if(p.length > 0 && p[0].marca === marca){
+            request.log.warn({ nome, marca, produtoId: p[0].id }, 'Produto já cadastrado')
             return reply.status(400).send({message: "Produto já cadastrado!", id_produto: p[0].id})
         }
 
@@ -55,6 +58,7 @@ export const postProduct:FastifyPluginAsyncZod = async (server) => {
             marca: marca
         })
 
+        request.log.info({ nome, marca, produtoId: product[0]?.id }, 'Produto criado com sucesso')
         return reply.status(200).send(product)
     })
 }

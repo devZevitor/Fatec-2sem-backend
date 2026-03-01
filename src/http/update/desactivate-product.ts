@@ -21,7 +21,10 @@ export const desactivateProduct:FastifyPluginAsyncZod = async (server) => {
     }, async (request, reply) => {
         const {id} = request.params
 
+        request.log.info({ produtoId: id }, 'Tentativa de desativar produto')
+
         await desactiveProduct(id)
+        request.log.info({ produtoId: id }, 'Produto desativado com sucesso')
         return reply.status(200).send({ message: "Producto desativado"})
     })
 }

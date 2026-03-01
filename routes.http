@@ -117,6 +117,6 @@ GET {{baseURL}}/user/12345678949
 
 
 ###
-GET {{baseURL}}/order
-Cookie: userId=f4da2f9c-a66c-4c44-ba19-b00bc058ddda
+GET {{baseURL}}/order/ee2668e4-e2c2-43ad-a4a9-bdd63c203f0e
+# Cookie: userId=ee2668e4-e2c2-43ad-a4a9-bdd63c203f0e
 

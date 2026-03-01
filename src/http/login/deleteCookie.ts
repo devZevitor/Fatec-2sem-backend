@@ -22,6 +22,7 @@ export const LogoutUser: FastifyPluginAsyncZod = async (server) => {
             maxAge: 0,
         })
 
+        request.log.info('Logout do usuário realizado com sucesso')
         return reply.status(200).send({
             message: 'Logout feito com sucesso'
         })

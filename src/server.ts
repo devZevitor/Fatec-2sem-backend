@@ -37,7 +37,20 @@ import { getUserByName } from "./http/get/get-userByName.ts"
 import { getUserByEmail } from "./http/get/get-userByEmail.ts"
 import { health } from "./http/health.ts"
 
-const server = Fastify().withTypeProvider<ZodTypeProvider>()
+const server = Fastify({
+    disableRequestLogging: true,
+    logger: {
+        level: process.env.NODE_ENV === "production" ? "info" : "debug",
+        transport: process.env.NODE_ENV != "production" ? {
+            target: "pino-pretty",
+            options: {
+                colorize: true,
+                translateTime: "SYS:standard",
+                ignore: "pid,hostname"
+            } 
+        } : undefined
+    }
+}).withTypeProvider<ZodTypeProvider>()
 
 server.setSerializerCompiler(serializerCompiler)
 server.setValidatorCompiler(validatorCompiler)
@@ -65,6 +78,24 @@ server.register(fastifyCors, {
     allowedHeaders: ["Content-Type", "Authorization"],
 })
 server.register(authPlugin)
+
+server.addHook("onRequest", async (request) => {
+    const logContext: Record<string, string> = {
+        method: request.method,
+        url: request.url,
+        route: request.routeOptions?.url ?? request.url
+    }
+
+    request.log.info(logContext, "========== Request Start ==========")
+})
+
+server.addHook("onResponse", async (request, reply) => {
+    request.log.info({
+        userId: request.user?.sub,
+        statusCode: reply.statusCode,
+        responseTime: reply.elapsedTime
+    }, "========== Request End ==========")
+})
 
 server.register(fastifySwagger, {
     openapi: {

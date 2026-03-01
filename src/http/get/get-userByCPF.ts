@@ -34,8 +34,12 @@ export const getUserByCPF: FastifyPluginAsyncZod = async (server) => {
         const { CPF } = request.params;
 
         const user = await selectUserByCPF(CPF)
-        if (user.length <= 0) return reply.status(404).send({ message: "Usuario não encontrado" })
+        if (user.length <= 0) {
+            request.log.warn({ CPF }, 'Usuário não encontrado')
+            return reply.status(404).send({ message: "Usuario não encontrado" })
+        }
 
+        request.log.info({ CPF, userId: user[0].id }, 'Usuário encontrado pelo CPF')
         return reply.status(200).send(user)
     })
 }

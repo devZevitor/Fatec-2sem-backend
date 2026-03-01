@@ -15,19 +15,32 @@ export const refreshToken: FastifyPluginAsyncZod = async (server) => {
                 200: z.object({
                     message: z.string(),
                     token: z.string()
+                }), 
+                500: z.object({
+                    message: z.string(),
                 })
             }
         }
     }, async (request, reply) => {
         const {token} = request.body
 
-        const userId = request.user.sub
-        const auth = new AuthService(server.jwt)
-        const {acesstoken} = await auth.refreshToken(userId ,token)
-       
-        return reply.status(200).send({
-            message: 'Login feito com sucesso',
-            "token": acesstoken
-        })
+        try {
+            const userId = request.user.sub
+            request.log.info({ userId }, 'Tentativa de refresh de token')
+
+            const auth = new AuthService(server.jwt)
+            const {acesstoken} = await auth.refreshToken(userId ,token)
+           
+            request.log.info({ userId }, 'Token renovado com sucesso')
+            return reply.status(200).send({
+                message: 'Login feito com sucesso',
+                "token": acesstoken
+            })
+        } catch (error) {
+            request.log.error({ 
+                error: error instanceof Error ? error.message : 'Unknown error'
+            }, 'Erro ao renovar token')
+            return reply.status(500).send({ message: "Erro ao renovar token" })
+        }
     })
 }

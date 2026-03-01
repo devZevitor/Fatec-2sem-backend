@@ -57,33 +57,40 @@ export const getOrderCPF: FastifyPluginAsyncZod = async (server) => {
         }
     }, async (request, reply) => {
         const userIdCookie = request.cookies.userId;
+        const { userId: userIdStorage } = request.params;
+
         try {
-            const { userId: userIdStorage } = request.params;
+        const userId = userIdCookie || userIdStorage
+        const source = userIdCookie ? 'cookie' : 'storage'
 
-            if (userIdCookie) {
-                const user = await selectOneUserId(userIdCookie)
-                if (user.length <= 0) {
+        if (userId) {
+            request.log = request.log.child({ userId, source })
+        }
 
-                    return reply.status(404).send({ message: "Usuario não encontrado" })
-                }
-
-                const orders: OrdersClient = await selectOrderId(user[0].id)
-                return reply.status(200).send(orders)
-            }
-
-            if (userIdStorage) {
-                const user = await selectOneUserId(userIdStorage)
-                if (user.length <= 0) {
-
-                    return reply.status(404).send({ message: "Usuario não encontrado" })
-                }
-
-                const orders: OrdersClient = await selectOrderId(user[0].id)
-                return reply.status(200).send(orders)
-            }
-
+        if (!userId) {
+            request.log.warn('Tentativa de acesso sem userId')
             return reply.status(401).send({ message: "Usuário não autenticado" });
+        }
+
+        request.log.info({ source }, 'Buscando pedidos do usuário')
+
+        const user = await selectOneUserId(userId)
+        if (user.length <= 0) {
+            request.log.warn({ source }, 'Usuário não encontrado')
+            return reply.status(404).send({ message: "Usuario não encontrado" })
+        }
+
+        const orders = await selectOrderId(user[0].id)
+        request.log.info({ 
+            source,
+            ordersCount: orders.pedidos.length 
+        }, 'Pedidos listados com sucesso')
+        return reply.status(200).send(orders)
+
         } catch (error) {
+            request.log.error({ 
+                error: error instanceof Error ? error.message : 'Unknown error'
+            }, 'Erro ao buscar pedidos do usuário')
             return reply.status(500).send({ message: "Erro interno do servidor" });
         }
     })
